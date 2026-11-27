@@ -18,7 +18,7 @@ You might still be able to use them if you disable stuff in this mod's settings 
 
 ## HUD
 - Advanced Mini-Maps - Shows a small version of the planet you're on instead of just a sphere. Doesn't reveal the existance of a certain location if you haven't been there yet. You can disable this if you find it too distracting.
-- Minimap In Ship - Optional setting that keeps the helmet minimap visible while you're inside your ship (while wearing your suit), instead of only showing it once you step outside (does not apply while piloting it). Off by default.
+- Minimap In Ship - Keeps the helmet minimap visible while you're inside your ship (while wearing your suit), instead of only showing it once you step outside (does not apply while piloting it).
 - HUD has been slightly simplified and recolored, and the Gravity gauge still works when in the air instead of just saying 0x half the time.
 - In settings, you can change the Health gauge to an unused version that was left in the game.
 - You can also disable the different parts of the HUD individually, including the reticule and helmet.
