@@ -37,6 +37,9 @@ namespace GeneralEnhancements
             harmony.AddPrefix<Minimap>("UpdateTrails", t, nameof(Patches.UpdateTrails));
             harmony.AddPrefix<Minimap>("UpdateMarkers", t, nameof(Patches.UpdateMarkers));
             harmony.AddPrefix<Minimap>("OnPutOnSuit", t, nameof(Patches.KeepMinimapDisabled));
+            harmony.AddPrefix<Minimap>("HideMinimap", t, nameof(Patches.PreventMinimapHideInShip));
+            harmony.AddPostfix<Minimap>("Update", t, nameof(Patches.ShowMinimapWhileInShip));
+            harmony.AddPostfix<MinimapHUD>("AllowVisibility", t, nameof(Patches.AllowMinimapVisibleInShip));
 
             harmony.AddPrefix<PlayerResources>("StartRefillResources", t, nameof(Patches.StartRefillResources));
 
@@ -304,6 +307,24 @@ namespace GeneralEnhancements
         public static bool KeepMinimapDisabled(Minimap __instance)
         {
             return Settings.Minimap != MinimapSetting.Disabled;
+        }
+
+        // "Minimap In Ship": vanilla turns the helmet minimap off while the player is inside the ship.
+        // Skip that when the setting says to keep it on (the checks are all in AdvancedMinimap.ShouldKeepMinimapInShip).
+        public static bool PreventMinimapHideInShip(Minimap __instance)
+        {
+            return !(AdvancedMinimap.IsHelmetMinimap(__instance) && AdvancedMinimap.ShouldKeepMinimapInShip());
+        }
+        // ...and if it ended up off anyway (e.g. boarded the ship before reaching a planet), switch it back on.
+        public static void ShowMinimapWhileInShip(Minimap __instance)
+        {
+            if (__instance._updateMinimap || !AdvancedMinimap.IsHelmetMinimap(__instance)) return;
+            if (AdvancedMinimap.ShouldKeepMinimapInShip()) AdvancedMinimap.ShowMinimapInShip();
+        }
+        // The HUD element itself can also refuse to be visible, so let it through as well.
+        public static void AllowMinimapVisibleInShip(MinimapHUD __instance, ref bool __result)
+        {
+            if (!__result && __instance._minimapEnabled && AdvancedMinimap.ShouldKeepMinimapInShip()) __result = true;
         }
 
         //--------------------------------------------- Green Fuel ---------------------------------------------//

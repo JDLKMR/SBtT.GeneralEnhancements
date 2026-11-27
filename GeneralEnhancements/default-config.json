@@ -32,6 +32,7 @@
       "max": 2,
       "value": 1.2
     },
+    "Minimap In Ship": false,
     "Gravity-Thruster Gauge": {
       "type": "selector",
       "value": "Merged",

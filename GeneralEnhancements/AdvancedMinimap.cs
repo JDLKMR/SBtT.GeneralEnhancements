@@ -11,6 +11,8 @@ namespace GeneralEnhancements
         const string MainTex = "_MainTex";
 
         static Minimap minimap;
+        static MinimapHUD minimapHUD;
+        static bool keepingMinimapInShip;
         static PlanetoidRuleset current;
         ProxyBody[] proxies;
         //List<ProxyBody> proxyClones;
@@ -76,6 +78,8 @@ namespace GeneralEnhancements
             IsReady = false;
 
             minimap = SearchUtilities.Find("SecondaryGroup/HUD_Minimap/Minimap_Root").GetComponent<Minimap>();
+            minimapHUD = minimap.GetComponentInParent<MinimapHUD>();
+            keepingMinimapInShip = false;
             playerMarker = minimap.transform.Find("PlayerMarker");
             var playerMarkerArrow = playerMarker.Find("Arrow");
             playerMarkerArrow.localPosition = new Vector3(0f, 0f, 0.38f);
@@ -501,9 +505,62 @@ namespace GeneralEnhancements
             proxyObj.SetActive(active);
         }
 
+        //--------------------------------------------- Minimap In Ship ---------------------------------------------//
+        /// <summary> Is this the minimap on the player's helmet HUD (as opposed to any other Minimap, such as the ship's)? </summary>
+        public static bool IsHelmetMinimap(Minimap map)
+        {
+            return map != null && map == minimap && map._minimapMode == Minimap.MinimapMode.Player;
+        }
+
+        /// <summary>
+        /// True when the "Minimap In Ship" setting wants the helmet minimap kept on right now:
+        /// player is in the ship wearing their suit, and is somewhere a minimap would normally show.
+        /// </summary>
+        public static bool ShouldKeepMinimapInShip()
+        {
+            if (!Settings.MinimapInShip || Settings.Minimap == MinimapSetting.Disabled) return false;
+            if (minimap == null || minimap._minimapMode != Minimap.MinimapMode.Player) return false;
+            if (!PlayerState.IsInsideShip() || !PlayerState.IsWearingSuit()) return false;
+            if (minimap._playerRulesetDetector == null) return false;
+
+            var ruleset = minimap._playerRulesetDetector.GetPlanetoidRuleset();
+            return ruleset != null && ruleset.GetUseMinimap();
+        }
+
+        /// <summary> Turns the helmet minimap on (if vanilla left it off) because the player is in the ship. </summary>
+        public static void ShowMinimapInShip()
+        {
+            if (minimap == null) return;
+            if (!minimap._updateMinimap) minimap.ShowMinimap();
+            if (minimapHUD != null) minimapHUD.UpdateVisibility();
+        }
+
+        // Runs every frame so that things like flipping the setting in the menu, taking the suit off, or flying away
+        // from a planet while in the ship take effect straight away, instead of waiting on a vanilla event.
+        static void UpdateMinimapInShip()
+        {
+            bool keep = ShouldKeepMinimapInShip();
+            if (keep == keepingMinimapInShip) return;
+            keepingMinimapInShip = keep;
+
+            if (keep)
+            {
+                ShowMinimapInShip();
+            }
+            else
+            {
+                // Back to vanilla behaviour: if still in the ship, vanilla would have this hidden.
+                // (When leaving the ship the minimap is meant to be showing, so leave it be.)
+                if (PlayerState.IsInsideShip() && minimap._updateMinimap) minimap.HideMinimap();
+                if (minimapHUD != null) minimapHUD.UpdateVisibility();
+            }
+        }
+
         public override void Update()
         {
             if (playerMarker == null) return;
+
+            UpdateMinimapInShip();
 
             playerMarker.gameObject.SetActive(Settings.Minimap != MinimapSetting.Vanilla);
             if (Settings.Minimap == MinimapSetting.Vanilla)

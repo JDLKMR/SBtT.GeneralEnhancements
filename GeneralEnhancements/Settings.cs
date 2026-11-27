@@ -16,6 +16,7 @@ namespace GeneralEnhancements
     {
         public static MinimapSetting Minimap { get; private set; }
         public static float GiantsDeepMapScale { get; private set; }
+        public static bool MinimapInShip { get; private set; }
         public static GravityThrusterGauges GravityThrusterGauge { get; private set; }
         public static ResourceGauges ResourceGauges { get; private set; }
         public static bool Helmet { get; private set; }
@@ -40,6 +41,7 @@ namespace GeneralEnhancements
         {
             Minimap = StringToEnum<MinimapSetting>(config.GetSettingsValue<string>("Minimap"));
             GiantsDeepMapScale = config.GetSettingsValue<float>("Giants Deep Minimap Scale");
+            MinimapInShip = config.GetSettingsValue<bool>("Minimap In Ship");
             GravityThrusterGauge = StringToEnum<GravityThrusterGauges>(config.GetSettingsValue<string>("Gravity-Thruster Gauge"));
             ResourceGauges = StringToEnum<ResourceGauges>(config.GetSettingsValue<string>("Resource Gauges"));
             Helmet = config.GetSettingsValue<bool>("Helmet");
