@@ -60,6 +60,7 @@
       "type": "separator"
     },
     "Title Variety": true,
+    "Simple Meditate Text": false,
     "Blinking/Sleep Anywhere": {
       "type": "selector",
       "value": "Enabled",

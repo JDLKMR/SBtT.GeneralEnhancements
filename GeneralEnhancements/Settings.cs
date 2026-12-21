@@ -26,6 +26,7 @@ namespace GeneralEnhancements
         public static bool SkipToPrompts { get; private set; }
 
         public static bool TitleVariety { get; private set; }
+        public static bool SimpleMeditateText { get; private set; }
         public static BlinkSleep BlinkSleep { get; private set; }
         public static bool AllowThrottleScroll { get; private set; }
         public static bool ContinuousMatchVelocity { get; private set; }
@@ -51,6 +52,7 @@ namespace GeneralEnhancements
             SkipToPrompts = config.GetSettingsValue<bool>("Skip To Prompts");
 
             TitleVariety = config.GetSettingsValue<bool>("Title Variety");
+            SimpleMeditateText = config.GetSettingsValue<bool>("Simple Meditate Text");
             BlinkSleep = config.GetSettingsValue<BlinkSleep>("Blinking/Sleep Anywhere");
             AllowThrottleScroll = config.GetSettingsValue<bool>("Allow Throttle Scroll");
             ContinuousMatchVelocity = config.GetSettingsValue<bool>("Continuous Velocity Matching");

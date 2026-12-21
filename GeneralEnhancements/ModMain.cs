@@ -132,7 +132,11 @@ namespace GeneralEnhancements
                 foreach (var feature in features) feature.LateInitialize();
                 return;
             }
-            if (OWTime.IsPaused(OWTime.PauseType.Menu)) return;
+            if (OWTime.IsPaused(OWTime.PauseType.Menu))
+            {
+                MeditateText.Apply(); // Checked while paused, so setting changes apply right away
+                return;
+            }
 
             foreach (var feature in features) feature.Update();
 

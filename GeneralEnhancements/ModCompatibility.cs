@@ -13,6 +13,7 @@ namespace GeneralEnhancements
         public static bool hasCheatAndDebug { get; private set; }
         public static bool hasVisibleStranger { get; private set; }
         public static bool hasTimeSaver { get; private set; }
+        public static bool hasArchipelagoRandomizer { get; private set; }
 
         public static void Initialize(ModMain mod)
         {
@@ -23,6 +24,7 @@ namespace GeneralEnhancements
             hasCheatAndDebug = Exists("Glitch.AltDebugMenu");
             hasVisibleStranger = Exists("xen.Decloaked");
             hasTimeSaver = Exists("Bwc9876.TimeSaver");
+            hasArchipelagoRandomizer = Exists("Ixrec.ArchipelagoRandomizer");
 
             Log.Print($"{hasQSB} {hasNH} {hasCheatAndDebug} {hasVisibleStranger} {hasTimeSaver}");
         }
